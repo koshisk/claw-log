@@ -1,0 +1,1828 @@
+mesh-api-router:
+  meshApiRouter:
+    wwtplatform-routes:
+      - name: scoreboard-admin
+        matches:
+          - uri:
+              - prefix: /scoreboard-admin/
+              - exact: /scoreboard-admin
+            rewrite:
+              uri: "/"
+        route:
+          isClusterRoute: false
+      - name: scoreboard-api
+        matches:
+          - uri:
+              - exact: /scoreboard
+              - prefix: /scoreboard/
+              - exact: /api/forward/scoreboard
+              - prefix: /api/forward/scoreboard/
+              - exact: /v1/scoreboard
+              - prefix: /v1/scoreboard/
+              - exact: /api/forward/v1/scoreboard
+              - prefix: /api/forward/v1/scoreboard/
+            rewrite:
+              uri: /
+        route:
+          isClusterRoute: false
+      - name: endpoint-security-analyzer
+        matches:
+          - uri:
+              - prefix: /endpoint-security-request-exceptions/
+              - exact: /endpoint-security-request-exceptions
+              - prefix: /api/forward/endpoint-security-request-exceptions/
+              - exact: /api/forward/endpoint-security-request-exceptions
+              - prefix: /v1/endpoint-security-request-exceptions/
+              - exact: /v1/endpoint-security-request-exceptions
+              - prefix: /api/forward/v1/endpoint-security-request-exceptions/
+              - exact: /api/forward/v1/endpoint-security-request-exceptions
+            rewrite:
+              uri: /attack-request-exceptions/
+          - uri:
+              - prefix: /endpoint-security-reports/
+              - exact: /endpoint-security-reports
+              - prefix: /api/forward/endpoint-security-reports/
+              - exact: /api/forward/endpoint-security-reports
+              - prefix: /v1/endpoint-security-reports/
+              - exact: /v1/endpoint-security-reports
+              - prefix: /api/forward/v1/endpoint-security-reports/
+              - exact: /api/forward/v1/endpoint-security-reports
+            rewrite:
+              uri: /reports/
+        route:
+          isClusterRoute: true
+      - name: scheduled-message-api
+        matches:
+          - uri:
+              - exact: /scheduled-messages
+              - prefix: /scheduled-messages/
+              - exact: /api/forward/scheduled-messages
+              - prefix: /api/forward/scheduled-messages/
+              - exact: /v1/scheduled-messages
+              - prefix: /v1/scheduled-messages/
+              - exact: /api/forward/v1/scheduled-messages
+              - prefix: /api/forward/v1/scheduled-messages/
+            rewrite:
+              uri: /scheduled-messages/
+      - name: mock-data-api
+        matches:
+          - uri:
+              - exact: /mock-data
+              - prefix: /mock-data/
+              - exact: /api/forward/mock-data
+              - prefix: /api/forward/mock-data/
+              - exact: /v1/mock-data
+              - prefix: /v1/mock-data/
+              - exact: /api/forward/v1/mock-data
+              - prefix: /api/forward/v1/mock-data/
+            rewrite:
+              uri: /mock/
+      - name: appdev-testing-wwtplatform
+        matches:
+          - uri:
+              - exact: /appdev-testing-wwtplatform
+              - prefix: /appdev-testing-wwtplatform/
+            rewrite:
+              uri: /
+        route:
+          isClusterRoute: true
+          subdomain: appdev-testing
+      - name: appdev-testing-wwtplatform-ext
+        matches:
+          - uri:
+              - exact: /appdev-testing-wwtplatform-ext
+              - prefix: /appdev-testing-wwtplatform-ext/
+            rewrite:
+              uri: /
+        route:
+          isClusterRoute: false
+          subdomain: appdev-testing-wwtplatform
+      - name: challenge-labs-api
+        matches:
+          - uri:
+              - exact: /challenge-labs-api
+              - prefix: /challenge-labs-api/
+              - exact: /api/forward/challenge-labs-api
+              - prefix: /api/forward/challenge-labs-api/
+              - exact: /v1/challenge-labs-api
+              - prefix: /v1/challenge-labs-api/
+              - exact: /api/forward/v1/challenge-labs-api
+              - prefix: /api/forward/v1/challenge-labs-api/
+            rewrite:
+              uri: /
+      - name: event-planner-api
+        matches:
+          - uri:
+              - exact: /event-planner
+              - prefix: /event-planner/
+              - exact: /api/forward/event-planner
+              - prefix: /api/forward/event-planner/
+              - exact: /v1/event-planner
+              - prefix: /v1/event-planner/
+              - exact: /api/forward/v1/event-planner
+              - prefix: /api/forward/v1/event-planner/
+            rewrite:
+              uri: /
+          - uri:
+              - exact: /locations
+              - prefix: /locations/
+              - exact: /api/forward/locations
+              - prefix: /api/forward/locations/
+              - exact: /v1/locations
+              - prefix: /v1/locations/
+              - exact: /api/forward/v1/locations
+              - prefix: /api/forward/v1/locations/
+            rewrite:
+              uri: /locations/
+      - name: survey-api
+        matches:
+          - uri:
+              - exact: /surveys-api
+              - prefix: /surveys-api/
+              - exact: /api/forward/surveys-api
+              - prefix: /api/forward/surveys-api/
+              - exact: /v1/surveys-api
+              - prefix: /v1/surveys-api/
+              - exact: /api/forward/v1/surveys-api
+              - prefix: /api/forward/v1/surveys-api/
+            rewrite:
+              uri: /
+        route:
+          subdomain: surveys-api
+      - name: webhooks
+        matches:
+          - uri:
+              - exact: /webhooks
+              - prefix: /webhooks/
+              - exact: /api/forward/webhooks
+              - prefix: /api/forward/webhooks/
+              - exact: /v1/webhooks
+              - prefix: /v1/webhooks/
+              - exact: /api/forward/v1/webhooks
+              - prefix: /api/forward/v1/webhooks/
+            rewrite:
+              uri: /webhooks/
+      - name: marketing-cloud-api
+        matches:
+          - uri:
+              - exact: /marketing-cloud
+              - prefix: /marketing-cloud/
+              - exact: /api/forward/marketing-cloud
+              - prefix: /api/forward/marketing-cloud/
+              - exact: /v1/marketing-cloud
+              - prefix: /v1/marketing-cloud/
+              - exact: /api/forward/v1/marketing-cloud
+              - prefix: /api/forward/v1/marketing-cloud/
+            rewrite:
+              uri: /mc/
+      - name: video-conferencing-api
+        matches:
+          - uri:
+              - exact: /video-conferencing-api
+              - prefix: /video-conferencing-api/
+              - exact: /api/forward/video-conferencing-api
+              - prefix: /api/forward/video-conferencing-api/
+              - exact: /v1/video-conferencing-api
+              - prefix: /v1/video-conferencing-api/
+              - exact: /api/forward/v1/video-conferencing-api
+              - prefix: /api/forward/v1/video-conferencing-api/
+            rewrite:
+              uri: /
+      - name: achievements-api
+        matches:
+          - uri:
+              - exact: /certificate-templates
+              - prefix: /certificate-templates/
+              - exact: /api/forward/certificate-templates
+              - prefix: /api/forward/certificate-templates/
+              - exact: /v1/certificate-templates
+              - prefix: /v1/certificate-templates/
+              - exact: /api/forward/v1/certificate-templates
+              - prefix: /api/forward/v1/certificate-templates/
+            rewrite:
+              uri: /certificate-templates/
+          - uri:
+              - exact: /achievement-templates
+              - prefix: /achievement-templates/
+              - exact: /api/forward/achievement-templates
+              - prefix: /api/forward/achievement-templates/
+              - exact: /v1/achievement-templates
+              - prefix: /v1/achievement-templates/
+              - exact: /api/forward/v1/achievement-templates
+              - prefix: /api/forward/v1/achievement-templates/
+            rewrite:
+              uri: /achievement-templates/
+          - uri:
+              - exact: /certificates
+              - prefix: /certificates/
+              - exact: /api/forward/certificates
+              - prefix: /api/forward/certificates/
+              - exact: /v1/certificates
+              - prefix: /v1/certificates/
+              - exact: /api/forward/v1/certificates
+              - prefix: /api/forward/v1/certificates/
+            rewrite:
+              uri: /certificates/
+          - uri:
+              - exact: /achievements
+              - prefix: /achievements/
+              - exact: /api/forward/achievements
+              - prefix: /api/forward/achievements/
+              - exact: /v1/achievements
+              - prefix: /v1/achievements/
+              - exact: /api/forward/v1/achievements
+              - prefix: /api/forward/v1/achievements/
+            rewrite:
+              uri: /achievements/
+      - name: feedback-surveys-api
+        matches:
+          - uri:
+              - exact: /feedback-surveys
+              - prefix: /feedback-surveys/
+              - exact: /api/forward/feedback-surveys
+              - prefix: /api/forward/feedback-surveys/
+              - exact: /v1/feedback-surveys
+              - prefix: /v1/feedback-surveys/
+              - exact: /api/forward/v1/feedback-surveys
+              - prefix: /api/forward/v1/feedback-surveys/
+            rewrite:
+              uri: /
+      - name: tags-api
+        matches:
+          - uri:
+              - exact: /corpsite-tags
+              - prefix: /corpsite-tags/
+              - exact: /api/forward/corpsite-tags
+              - prefix: /api/forward/corpsite-tags/
+              - exact: /v1/corpsite-tags
+              - prefix: /v1/corpsite-tags/
+              - exact: /api/forward/v1/corpsite-tags
+              - prefix: /api/forward/v1/corpsite-tags/
+            rewrite:
+              uri: /
+      - name: my-wwt-api
+        matches:
+          - uri:
+              - exact: /my-wwt-events
+              - prefix: /my-wwt-events/
+              - exact: /api/forward/my-wwt-events
+              - prefix: /api/forward/my-wwt-events/
+              - exact: /v1/my-wwt-events
+              - prefix: /v1/my-wwt-events/
+              - exact: /api/forward/v1/my-wwt-events
+              - prefix: /api/forward/v1/my-wwt-events/
+            rewrite:
+              uri: /events/
+          - uri:
+              - exact: /my-wwt-accounts
+              - prefix: /my-wwt-accounts/
+              - exact: /api/forward/my-wwt-accounts
+              - prefix: /api/forward/my-wwt-accounts/
+              - exact: /v1/my-wwt-accounts
+              - prefix: /v1/my-wwt-accounts/
+              - exact: /api/forward/v1/my-wwt-accounts
+              - prefix: /api/forward/v1/my-wwt-accounts/
+            rewrite:
+              uri: /accounts/
+          - uri:
+              - exact: /my-wwt-followed-tag-counts
+              - prefix: /my-wwt-followed-tag-counts/
+              - exact: /api/forward/my-wwt-followed-tag-counts
+              - prefix: /api/forward/my-wwt-followed-tag-counts/
+              - exact: /v1/my-wwt-followed-tag-counts
+              - prefix: /v1/my-wwt-followed-tag-counts/
+              - exact: /api/forward/v1/my-wwt-followed-tag-counts
+              - prefix: /api/forward/v1/my-wwt-followed-tag-counts/
+            rewrite:
+              uri: /followed-tag-counts/
+          - uri:
+              - exact: /email-verifications
+              - prefix: /email-verifications/
+              - exact: /api/forward/email-verifications
+              - prefix: /api/forward/email-verifications/
+              - exact: /v1/email-verifications
+              - prefix: /v1/email-verifications/
+              - exact: /api/forward/v1/email-verifications
+              - prefix: /api/forward/v1/email-verifications/
+            rewrite:
+              uri: /email-verifications/
+          - uri:
+              - exact: /connection-status
+              - prefix: /connection-status/
+              - exact: /api/forward/connection-status
+              - prefix: /api/forward/connection-status/
+              - exact: /v1/connection-status
+              - prefix: /v1/connection-status/
+              - exact: /api/forward/v1/connection-status
+              - prefix: /api/forward/v1/connection-status/
+            rewrite:
+              uri: /connection-status/
+          - uri:
+              - exact: /services-requests
+              - prefix: /services-requests/
+              - exact: /api/forward/services-requests
+              - prefix: /api/forward/services-requests/
+              - exact: /v1/services-requests
+              - prefix: /v1/services-requests/
+              - exact: /api/forward/v1/services-requests
+              - prefix: /api/forward/v1/services-requests/
+            rewrite:
+              uri: /services-requests/
+          - uri:
+              - exact: /my-wwt-tasks
+              - prefix: /my-wwt-tasks/
+              - exact: /api/forward/my-wwt-tasks
+              - prefix: /api/forward/my-wwt-tasks/
+              - exact: /v1/my-wwt-tasks
+              - prefix: /v1/my-wwt-tasks/
+              - exact: /api/forward/v1/my-wwt-tasks
+              - prefix: /api/forward/v1/my-wwt-tasks/
+            rewrite:
+              uri: /tasks/
+          - uri:
+              - exact: /account-team-members
+              - prefix: /account-team-members/
+              - exact: /api/forward/account-team-members
+              - prefix: /api/forward/account-team-members/
+              - exact: /v1/account-team-members
+              - prefix: /v1/account-team-members/
+              - exact: /api/forward/v1/account-team-members
+              - prefix: /api/forward/v1/account-team-members/
+            rewrite:
+              uri: /account-team-members/
+          - uri:
+              - exact: /my-wwt-links
+              - prefix: /my-wwt-links/
+              - exact: /api/forward/my-wwt-links
+              - prefix: /api/forward/my-wwt-links/
+              - exact: /v1/my-wwt-links
+              - prefix: /v1/my-wwt-links/
+              - exact: /api/forward/v1/my-wwt-links
+              - prefix: /api/forward/v1/my-wwt-links/
+            rewrite:
+              uri: /sidenav/links/
+          - uri:
+              - exact: /connections
+              - prefix: /connections/
+              - exact: /api/forward/connections
+              - prefix: /api/forward/connections/
+              - exact: /v1/connections
+              - prefix: /v1/connections/
+              - exact: /api/forward/v1/connections
+              - prefix: /api/forward/v1/connections/
+            rewrite:
+              uri: /connections/
+          - uri:
+              - exact: /invitations
+              - prefix: /invitations/
+              - exact: /api/forward/invitations
+              - prefix: /api/forward/invitations/
+              - exact: /v1/invitations
+              - prefix: /v1/invitations/
+              - exact: /api/forward/v1/invitations
+              - prefix: /api/forward/v1/invitations/
+            rewrite:
+              uri: /invitations/
+          - uri:
+              - exact: /graphql-my-wwt
+              - prefix: /graphql-my-wwt/
+              - exact: /api/forward/graphql-my-wwt
+              - prefix: /api/forward/graphql-my-wwt/
+              - exact: /v1/graphql-my-wwt
+              - prefix: /v1/graphql-my-wwt/
+              - exact: /api/forward/v1/graphql-my-wwt
+              - prefix: /api/forward/v1/graphql-my-wwt/
+            rewrite:
+              uri: /graphql/
+      - name: account-insights-api
+        matches:
+          - uri:
+              - exact: /account-insights
+              - prefix: /account-insights/
+              - exact: /api/forward/account-insights
+              - prefix: /api/forward/account-insights/
+              - exact: /v1/account-insights
+              - prefix: /v1/account-insights/
+              - exact: /api/forward/v1/account-insights
+              - prefix: /api/forward/v1/account-insights/
+            rewrite:
+              uri: /
+      - name: corporate-website-redirects-api
+        matches:
+          - uri:
+              - exact: /corporate-website-redirects
+              - prefix: /corporate-website-redirects/
+              - exact: /api/forward/corporate-website-redirects
+              - prefix: /api/forward/corporate-website-redirects/
+              - exact: /v1/corporate-website-redirects
+              - prefix: /v1/corporate-website-redirects/
+              - exact: /api/forward/v1/corporate-website-redirects
+              - prefix: /api/forward/v1/corporate-website-redirects/
+            rewrite:
+              uri: /redirects/
+          - uri:
+              - exact: /corporate-website-shorturls
+              - prefix: /corporate-website-shorturls/
+              - exact: /api/forward/corporate-website-shorturls
+              - prefix: /api/forward/corporate-website-shorturls/
+              - exact: /v1/corporate-website-shorturls
+              - prefix: /v1/corporate-website-shorturls/
+              - exact: /api/forward/v1/corporate-website-shorturls
+              - prefix: /api/forward/v1/corporate-website-shorturls/
+            rewrite:
+              uri: /shortUrls/
+      - name: tech-evaluations-api
+        matches:
+          - uri:
+              - exact: /tech-evaluations
+              - prefix: /tech-evaluations/
+              - exact: /api/forward/tech-evaluations
+              - prefix: /api/forward/tech-evaluations/
+              - exact: /v1/tech-evaluations
+              - prefix: /v1/tech-evaluations/
+              - exact: /api/forward/v1/tech-evaluations
+              - prefix: /api/forward/v1/tech-evaluations/
+            rewrite:
+              uri: /
+      - name: event-planner-jobs-api
+        matches:
+          - uri:
+              - exact: /event-planner-jobs
+              - prefix: /event-planner-jobs/
+              - exact: /api/forward/event-planner-jobs
+              - prefix: /api/forward/event-planner-jobs/
+              - exact: /v1/event-planner-jobs
+              - prefix: /v1/event-planner-jobs/
+              - exact: /api/forward/v1/event-planner-jobs
+              - prefix: /api/forward/v1/event-planner-jobs/
+            rewrite:
+              uri: /
+      - name: atc-access-api
+        matches:
+          - uri:
+              - exact: /atc-access-api
+              - prefix: /atc-access-api/
+              - exact: /api/forward/atc-access-api
+              - prefix: /api/forward/atc-access-api/
+              - exact: /v1/atc-access-api
+              - prefix: /v1/atc-access-api/
+              - exact: /api/forward/v1/atc-access-api
+              - prefix: /api/forward/v1/atc-access-api/
+            rewrite:
+              uri: /
+      - name: cyber-range-api
+        matches:
+          - uri:
+              - exact: /cyber-range-api
+              - prefix: /cyber-range-api/
+              - exact: /api/forward/cyber-range-api
+              - prefix: /api/forward/cyber-range-api/
+              - exact: /v1/cyber-range-api
+              - prefix: /v1/cyber-range-api/
+              - exact: /api/forward/v1/cyber-range-api
+              - prefix: /api/forward/v1/cyber-range-api/
+            rewrite:
+              uri: /
+      - name: lab-projects-api
+        matches:
+          - uri:
+              - exact: /lab-projects
+              - prefix: /lab-projects/
+              - exact: /api/forward/lab-projects
+              - prefix: /api/forward/lab-projects/
+              - exact: /v1/lab-projects
+              - prefix: /v1/lab-projects/
+              - exact: /api/forward/v1/lab-projects
+              - prefix: /api/forward/v1/lab-projects/
+            rewrite:
+              uri: /lab-projects/
+          - uri:
+              - exact: /lab-projects-utils
+              - prefix: /lab-projects-utils/
+              - exact: /api/forward/lab-projects-utils
+              - prefix: /api/forward/lab-projects-utils/
+              - exact: /v1/lab-projects-utils
+              - prefix: /v1/lab-projects-utils/
+              - exact: /api/forward/v1/lab-projects-utils
+              - prefix: /api/forward/v1/lab-projects-utils/
+            rewrite:
+              uri: /utils/
+      - name: geo-ip-api
+        matches:
+          - uri:
+              - exact: /geo-ip
+              - prefix: /geo-ip/
+              - exact: /api/forward/geo-ip
+              - prefix: /api/forward/geo-ip/
+              - exact: /v1/geo-ip
+              - prefix: /v1/geo-ip/
+              - exact: /api/forward/v1/geo-ip
+              - prefix: /api/forward/v1/geo-ip/
+            rewrite:
+              uri: /
+      - name: guest-registration-api
+        matches:
+          - uri:
+              - exact: /guest-registration-api
+              - prefix: /guest-registration-api/
+              - exact: /api/forward/guest-registration-api
+              - prefix: /api/forward/guest-registration-api/
+              - exact: /v1/guest-registration-api
+              - prefix: /v1/guest-registration-api/
+              - exact: /api/forward/v1/guest-registration-api
+              - prefix: /api/forward/v1/guest-registration-api/
+            rewrite:
+              uri: /
+      - name: event-printing-api
+        matches:
+          - uri:
+              - exact: /event-printing-api
+              - prefix: /event-printing-api/
+              - exact: /api/forward/event-printing-api
+              - prefix: /api/forward/event-printing-api/
+              - exact: /v1/event-printing-api
+              - prefix: /v1/event-printing-api/
+              - exact: /api/forward/v1/event-printing-api
+              - prefix: /api/forward/v1/event-printing-api/
+            rewrite:
+              uri: /
+      - name: analyze-api
+        matches:
+          - uri:
+              - exact: /analyze-reports
+              - prefix: /analyze-reports/
+              - exact: /api/forward/analyze-reports
+              - prefix: /api/forward/analyze-reports/
+              - exact: /v1/analyze-reports
+              - prefix: /v1/analyze-reports/
+              - exact: /api/forward/v1/analyze-reports
+              - prefix: /api/forward/v1/analyze-reports/
+            rewrite:
+              uri: /reports/
+          - uri:
+              - exact: /user-events
+              - prefix: /user-events/
+              - exact: /api/forward/user-events
+              - prefix: /api/forward/user-events/
+              - exact: /v1/user-events
+              - prefix: /v1/user-events/
+              - exact: /api/forward/v1/user-events
+              - prefix: /api/forward/v1/user-events/
+            rewrite:
+              uri: /log-events/
+      - name: reactions-api-v2
+        matches:
+          - uri:
+              - exact: /reactions
+              - prefix: /reactions/
+              - exact: /api/forward/reactions
+              - prefix: /api/forward/reactions/
+              - exact: /v1/reactions
+              - prefix: /v1/reactions/
+              - exact: /api/forward/v1/reactions
+              - prefix: /api/forward/v1/reactions/
+            rewrite:
+              uri: /reactions/
+      - name: presentations-wrapper-api
+        matches:
+          - uri:
+              - exact: /presentations
+              - prefix: /presentations/
+              - exact: /api/forward/presentations
+              - prefix: /api/forward/presentations/
+              - exact: /v1/presentations
+              - prefix: /v1/presentations/
+              - exact: /api/forward/v1/presentations
+              - prefix: /api/forward/v1/presentations/
+            rewrite:
+              uri: /presentations/
+      - name: corporate-events-api
+        matches:
+          - uri:
+              - exact: /customer-engagements
+              - prefix: /customer-engagements/
+              - exact: /api/forward/customer-engagements
+              - prefix: /api/forward/customer-engagements/
+              - exact: /v1/customer-engagements
+              - prefix: /v1/customer-engagements/
+              - exact: /api/forward/v1/customer-engagements
+              - prefix: /api/forward/v1/customer-engagements/
+            rewrite:
+              uri: /legacy/
+          - uri:
+              - exact: /presenter-groups
+              - prefix: /presenter-groups/
+              - exact: /api/forward/presenter-groups
+              - prefix: /api/forward/presenter-groups/
+              - exact: /v1/presenter-groups
+              - prefix: /v1/presenter-groups/
+              - exact: /api/forward/v1/presenter-groups
+              - prefix: /api/forward/v1/presenter-groups/
+            rewrite:
+              uri: /presenter-groups/
+          - uri:
+              - exact: /queues
+              - prefix: /queues/
+              - exact: /api/forward/queues
+              - prefix: /api/forward/queues/
+              - exact: /v1/queues
+              - prefix: /v1/queues/
+              - exact: /api/forward/v1/queues
+              - prefix: /api/forward/v1/queues/
+            rewrite:
+              uri: /queues/
+          - uri:
+              - exact: /mobile-configs
+              - prefix: /mobile-configs/
+              - exact: /api/forward/mobile-configs
+              - prefix: /api/forward/mobile-configs/
+              - exact: /v1/mobile-configs
+              - prefix: /v1/mobile-configs/
+              - exact: /api/forward/v1/mobile-configs
+              - prefix: /api/forward/v1/mobile-configs/
+            rewrite:
+              uri: /mobile-configs/
+          - uri:
+              - exact: /no-proxy-corporate-events
+              - prefix: /no-proxy-corporate-events/
+              - exact: /api/forward/no-proxy-corporate-events
+              - prefix: /api/forward/no-proxy-corporate-events/
+              - exact: /v1/no-proxy-corporate-events
+              - prefix: /v1/no-proxy-corporate-events/
+              - exact: /api/forward/v1/no-proxy-corporate-events
+              - prefix: /api/forward/v1/no-proxy-corporate-events/
+            rewrite:
+              uri: /
+      - name: invitations-api
+        matches:
+          - uri:
+              - exact: /invites
+              - prefix: /invites/
+              - exact: /api/forward/invites
+              - prefix: /api/forward/invites/
+              - exact: /v1/invites
+              - prefix: /v1/invites/
+              - exact: /api/forward/v1/invites
+              - prefix: /api/forward/v1/invites/
+            rewrite:
+              uri: /
+      - name: collections-api
+        matches:
+          - uri:
+              - exact: /collections
+              - prefix: /collections/
+              - exact: /api/forward/collections
+              - prefix: /api/forward/collections/
+              - exact: /v1/collections
+              - prefix: /v1/collections/
+              - exact: /api/forward/v1/collections
+              - prefix: /api/forward/v1/collections/
+            rewrite:
+              uri: /collections/
+      - name: discussions-api
+        matches:
+          - uri:
+              - exact: /discussions
+              - prefix: /discussions/
+              - exact: /api/forward/discussions
+              - prefix: /api/forward/discussions/
+              - exact: /v1/discussions
+              - prefix: /v1/discussions/
+              - exact: /api/forward/v1/discussions
+              - prefix: /api/forward/v1/discussions/
+            rewrite:
+              uri: /discussions/
+      - name: oem-api
+        matches:
+          - uri:
+              - exact: /partner-accounts
+              - prefix: /partner-accounts/
+              - exact: /api/forward/partner-accounts
+              - prefix: /api/forward/partner-accounts/
+              - exact: /v1/partner-accounts
+              - prefix: /v1/partner-accounts/
+              - exact: /api/forward/v1/partner-accounts
+              - prefix: /api/forward/v1/partner-accounts/
+            rewrite:
+              uri: /oems/
+      - name: corpsite-indexer-api
+        matches:
+          - uri:
+              - exact: /corpsite-indexer-api
+              - prefix: /corpsite-indexer-api/
+              - exact: /api/forward/corpsite-indexer-api
+              - prefix: /api/forward/corpsite-indexer-api/
+              - exact: /v1/corpsite-indexer-api
+              - prefix: /v1/corpsite-indexer-api/
+              - exact: /api/forward/v1/corpsite-indexer-api
+              - prefix: /api/forward/v1/corpsite-indexer-api/
+            rewrite:
+              uri: /
+      - name: favorites-api
+        matches:
+          - uri:
+              - exact: /favorites
+              - prefix: /favorites/
+              - exact: /api/forward/favorites
+              - prefix: /api/forward/favorites/
+              - exact: /v1/favorites
+              - prefix: /v1/favorites/
+              - exact: /api/forward/v1/favorites
+              - prefix: /api/forward/v1/favorites/
+            rewrite:
+              uri: /favorites/
+      - name: sn-api
+        matches:
+          - uri:
+              - exact: /sn-api
+              - prefix: /sn-api/
+              - exact: /api/forward/sn-api
+              - prefix: /api/forward/sn-api/
+              - exact: /v1/sn-api
+              - prefix: /v1/sn-api/
+              - exact: /api/forward/v1/sn-api
+              - prefix: /api/forward/v1/sn-api/
+            rewrite:
+              uri: /
+          - uri:
+              - exact: /atc
+              - prefix: /atc/
+              - exact: /api/forward/atc
+              - prefix: /api/forward/atc/
+              - exact: /v1/atc
+              - prefix: /v1/atc/
+              - exact: /api/forward/v1/atc
+              - prefix: /api/forward/v1/atc/
+            rewrite:
+              uri: /
+      - name: learning-paths-api
+        matches:
+          - uri:
+              - exact: /learning-paths-api
+              - prefix: /learning-paths-api/
+              - exact: /api/forward/learning-paths-api
+              - prefix: /api/forward/learning-paths-api/
+              - exact: /v1/learning-paths-api
+              - prefix: /v1/learning-paths-api/
+              - exact: /api/forward/v1/learning-paths-api
+              - prefix: /api/forward/v1/learning-paths-api/
+            rewrite:
+              uri: /
+      - name: technology-areas-api
+        matches:
+          - uri:
+              - exact: /tech-topics
+              - prefix: /tech-topics/
+              - exact: /api/forward/tech-topics
+              - prefix: /api/forward/tech-topics/
+              - exact: /v1/tech-topics
+              - prefix: /v1/tech-topics/
+              - exact: /api/forward/v1/tech-topics
+              - prefix: /api/forward/v1/tech-topics/
+            rewrite:
+              uri: /topics/
+          - uri:
+              - exact: /technologies
+              - prefix: /technologies/
+              - exact: /api/forward/technologies
+              - prefix: /api/forward/technologies/
+              - exact: /v1/technologies
+              - prefix: /v1/technologies/
+              - exact: /api/forward/v1/technologies
+              - prefix: /api/forward/v1/technologies/
+            rewrite:
+              uri: /technologies/
+          - uri:
+              - exact: /tech-categories
+              - prefix: /tech-categories/
+              - exact: /api/forward/tech-categories
+              - prefix: /api/forward/tech-categories/
+              - exact: /v1/tech-categories
+              - prefix: /v1/tech-categories/
+              - exact: /api/forward/v1/tech-categories
+              - prefix: /api/forward/v1/tech-categories/
+            rewrite:
+              uri: /categories/
+      - name: corporate-events-proxy-api
+        matches:
+          - uri:
+              - exact: /corporate-events
+              - prefix: /corporate-events/
+              - exact: /api/forward/corporate-events
+              - prefix: /api/forward/corporate-events/
+              - exact: /v1/corporate-events
+              - prefix: /v1/corporate-events/
+              - exact: /api/forward/v1/corporate-events
+              - prefix: /api/forward/v1/corporate-events/
+            rewrite:
+              uri: /
+      - name: corporate-website-api
+        matches:
+          - uri:
+              - exact: /corpsite
+              - prefix: /corpsite/
+              - exact: /api/forward/corpsite
+              - prefix: /api/forward/corpsite/
+              - exact: /v1/corpsite
+              - prefix: /v1/corpsite/
+              - exact: /api/forward/v1/corpsite
+              - prefix: /api/forward/v1/corpsite/
+            rewrite:
+              uri: /
+      - name: midjourney-api
+        matches:
+          - uri:
+              - exact: /midjourney-api
+              - prefix: /midjourney-api/
+              - exact: /api/forward/midjourney-api
+              - prefix: /api/forward/midjourney-api/
+              - exact: /v1/midjourney-api
+              - prefix: /v1/midjourney-api/
+              - exact: /api/forward/v1/midjourney-api
+              - prefix: /api/forward/v1/midjourney-api/
+            rewrite:
+              uri: /
+          - uri:
+              - exact: /wwtgpt-prompt-generator
+              - prefix: /wwtgpt-prompt-generator/
+              - exact: /api/forward/wwtgpt-prompt-generator
+              - prefix: /api/forward/wwtgpt-prompt-generator/
+              - exact: /v1/wwtgpt-prompt-generator
+              - prefix: /v1/wwtgpt-prompt-generator/
+              - exact: /api/forward/v1/wwtgpt-prompt-generator
+              - prefix: /api/forward/v1/wwtgpt-prompt-generator/
+            rewrite:
+              uri: /prompt/
+      - name: push-notifications-api
+        matches:
+          - uri:
+              - exact: /push-notifications
+              - prefix: /push-notifications/
+              - exact: /api/forward/push-notifications
+              - prefix: /api/forward/push-notifications/
+              - exact: /v1/push-notifications
+              - prefix: /v1/push-notifications/
+              - exact: /api/forward/v1/push-notifications
+              - prefix: /api/forward/v1/push-notifications/
+            rewrite:
+              uri: /
+      - name: user-graph-api
+        matches:
+          - uri:
+              - exact: /user-graph
+              - prefix: /user-graph/
+              - exact: /api/forward/user-graph
+              - prefix: /api/forward/user-graph/
+              - exact: /v1/user-graph
+              - prefix: /v1/user-graph/
+              - exact: /api/forward/v1/user-graph
+              - prefix: /api/forward/v1/user-graph/
+            rewrite:
+              uri: /graphql/
+      - name: user-graph-indexing-api
+        matches:
+          - uri:
+              - exact: /employee-org
+              - prefix: /employee-org/
+              - exact: /api/forward/employee-org
+              - prefix: /api/forward/employee-org/
+              - exact: /v1/employee-org
+              - prefix: /v1/employee-org/
+              - exact: /api/forward/v1/employee-org
+              - prefix: /api/forward/v1/employee-org/
+            rewrite:
+              uri: /employee-hierarchy/
+          - uri:
+              - exact: /user-graph-indexing-api
+              - prefix: /user-graph-indexing-api/
+              - exact: /api/forward/user-graph-indexing-api
+              - prefix: /api/forward/user-graph-indexing-api/
+              - exact: /v1/user-graph-indexing-api
+              - prefix: /v1/user-graph-indexing-api/
+              - exact: /api/forward/v1/user-graph-indexing-api
+              - prefix: /api/forward/v1/user-graph-indexing-api/
+            rewrite:
+              uri: /
+      - name: atc-api
+        corsPolicy:
+          allowMethods:
+            - PATCH
+        matches:
+          - uri:
+              - exact: /atc-api
+              - prefix: /atc-api/
+              - exact: /api/forward/atc-api
+              - prefix: /api/forward/atc-api/
+              - exact: /v1/atc-api
+              - prefix: /v1/atc-api/
+              - exact: /api/forward/v1/atc-api
+              - prefix: /api/forward/v1/atc-api/
+            rewrite:
+              uri: /
+      - name: learning-management-api
+        matches:
+          - uri:
+              - exact: /learning-management-api
+              - prefix: /learning-management-api/
+              - exact: /api/forward/learning-management-api
+              - prefix: /api/forward/learning-management-api/
+              - exact: /v1/learning-management-api
+              - prefix: /v1/learning-management-api/
+              - exact: /api/forward/v1/learning-management-api
+              - prefix: /api/forward/v1/learning-management-api/
+            rewrite:
+              uri: /
+        corsPolicy:
+          allowHeaders:
+            - wwt-demo-mode
+      - name: entitlements-api
+        matches:
+          - uri:
+              - exact: /entitlements-api
+              - prefix: /entitlements-api/
+              - exact: /api/forward/entitlements-api
+              - prefix: /api/forward/entitlements-api/
+              - exact: /v1/entitlements-api
+              - prefix: /v1/entitlements-api/
+              - exact: /api/forward/v1/entitlements-api
+              - prefix: /api/forward/v1/entitlements-api/
+            rewrite:
+              uri: /
+      - name: support-contracts-api
+        matches:
+          - uri:
+              - exact: /help-center-triggers
+              - prefix: /help-center-triggers/
+              - exact: /api/forward/help-center-triggers
+              - prefix: /api/forward/help-center-triggers/
+              - exact: /v1/help-center-triggers
+              - prefix: /v1/help-center-triggers/
+              - exact: /api/forward/v1/help-center-triggers
+              - prefix: /api/forward/v1/help-center-triggers/
+            rewrite:
+              uri: /help-center/
+          - uri:
+              - exact: /support-contracts
+              - prefix: /support-contracts/
+              - exact: /api/forward/support-contracts
+              - prefix: /api/forward/support-contracts/
+              - exact: /v1/support-contracts
+              - prefix: /v1/support-contracts/
+              - exact: /api/forward/v1/support-contracts
+              - prefix: /api/forward/v1/support-contracts/
+            rewrite:
+              uri: /
+      - name: communities-api
+        matches:
+          - uri:
+              - exact: /communities
+              - prefix: /communities/
+              - exact: /api/forward/communities
+              - prefix: /api/forward/communities/
+              - exact: /v1/communities
+              - prefix: /v1/communities/
+              - exact: /api/forward/v1/communities
+              - prefix: /api/forward/v1/communities/
+            rewrite:
+              uri: /communities/
+      - name: github-project-manager
+        matches:
+          - uri:
+              - exact: /github-pm
+              - prefix: /github-pm/
+              - exact: /api/forward/github-pm
+              - prefix: /api/forward/github-pm/
+              - exact: /v1/github-pm
+              - prefix: /v1/github-pm/
+              - exact: /api/forward/v1/github-pm
+              - prefix: /api/forward/v1/github-pm/
+            rewrite:
+              uri: /
+      - name: dev-team-metrics-api
+        matches:
+          - uri:
+              - exact: /dev-team-metrics
+              - prefix: /dev-team-metrics/
+              - exact: /api/forward/dev-team-metrics
+              - prefix: /api/forward/dev-team-metrics/
+              - exact: /v1/dev-team-metrics
+              - prefix: /v1/dev-team-metrics/
+              - exact: /api/forward/v1/dev-team-metrics
+              - prefix: /api/forward/v1/dev-team-metrics/
+            rewrite:
+              uri: /
+      - name: splunk-alerts
+        matches:
+          - uri:
+              - exact: /splunk-alerts
+              - prefix: /splunk-alerts/
+              - exact: /api/forward/splunk-alerts
+              - prefix: /api/forward/splunk-alerts/
+              - exact: /v1/splunk-alerts
+              - prefix: /v1/splunk-alerts/
+              - exact: /api/forward/v1/splunk-alerts
+              - prefix: /api/forward/v1/splunk-alerts/
+            rewrite:
+              uri: /
+      - name: content-moderation-api
+        matches:
+          - uri:
+              - exact: /comments-moderation
+              - prefix: /comments-moderation/
+              - exact: /api/forward/comments-moderation
+              - prefix: /api/forward/comments-moderation/
+              - exact: /v1/comments-moderation
+              - prefix: /v1/comments-moderation/
+              - exact: /api/forward/v1/comments-moderation
+              - prefix: /api/forward/v1/comments-moderation/
+            rewrite:
+              uri: /
+      - name: registration
+        matches:
+          - uri:
+              - exact: /registration
+              - prefix: /registration/
+              - exact: /api/forward/registration
+              - prefix: /api/forward/registration/
+              - exact: /v1/registration
+              - prefix: /v1/registration/
+              - exact: /api/forward/v1/registration
+              - prefix: /api/forward/v1/registration/
+            rewrite:
+              uri: /api/
+      - name: github-adapter
+        matches:
+          - uri:
+              - exact: /github-adapter
+              - prefix: /github-adapter/
+              - exact: /api/forward/github-adapter
+              - prefix: /api/forward/github-adapter/
+              - exact: /v1/github-adapter
+              - prefix: /v1/github-adapter/
+              - exact: /api/forward/v1/github-adapter
+              - prefix: /api/forward/v1/github-adapter/
+            rewrite:
+              uri: /
+      - name: custom-editor-api
+        matches:
+          - uri:
+              - exact: /custom-editor
+              - prefix: /custom-editor/
+              - exact: /api/forward/custom-editor
+              - prefix: /api/forward/custom-editor/
+              - exact: /v1/custom-editor
+              - prefix: /v1/custom-editor/
+              - exact: /api/forward/v1/custom-editor
+              - prefix: /api/forward/v1/custom-editor/
+            rewrite:
+              uri: /
+      - name: atc-portal-api
+        matches:
+          - uri:
+              - exact: /atc-portal
+              - prefix: /atc-portal/
+              - exact: /api/forward/atc-portal
+              - prefix: /api/forward/atc-portal/
+              - exact: /v1/atc-portal
+              - prefix: /v1/atc-portal/
+              - exact: /api/forward/v1/atc-portal
+              - prefix: /api/forward/v1/atc-portal/
+            rewrite:
+              uri: /
+        corsPolicy:
+          allowHeaders:
+            - x-brand-domain
+            - wwt-demo-mode
+      - name: dev-tracker-api
+        matches:
+          - uri:
+              - exact: /dev-tracker
+              - prefix: /dev-tracker/
+              - exact: /api/forward/dev-tracker
+              - prefix: /api/forward/dev-tracker/
+              - exact: /v1/dev-tracker
+              - prefix: /v1/dev-tracker/
+              - exact: /api/forward/v1/dev-tracker
+              - prefix: /api/forward/v1/dev-tracker/
+            rewrite:
+              uri: /
+      - name: brands-api
+        matches:
+          - uri:
+              - exact: /brands
+              - prefix: /brands/
+              - exact: /api/forward/brands
+              - prefix: /api/forward/brands/
+              - exact: /v1/brands
+              - prefix: /v1/brands/
+              - exact: /api/forward/v1/brands
+              - prefix: /api/forward/v1/brands/
+            rewrite:
+              uri: /brands/
+          - uri:
+              - exact: /logos
+              - prefix: /logos/
+              - exact: /api/forward/logos
+              - prefix: /api/forward/logos/
+              - exact: /v1/logos
+              - prefix: /v1/logos/
+              - exact: /api/forward/v1/logos
+              - prefix: /api/forward/v1/logos/
+            rewrite:
+              uri: /logos/
+      - name: event-metadata-api
+        matches:
+          - uri:
+              - exact: /event-metadata-api
+              - prefix: /event-metadata-api/
+              - exact: /api/forward/event-metadata-api
+              - prefix: /api/forward/event-metadata-api/
+              - exact: /v1/event-metadata-api
+              - prefix: /v1/event-metadata-api/
+              - exact: /api/forward/v1/event-metadata-api
+              - prefix: /api/forward/v1/event-metadata-api/
+            rewrite:
+              uri: /
+      - name: ux-advisor
+        matches:
+          - uri:
+              - exact: /mcp/ux-advisor
+              - prefix: /mcp/ux-advisor/
+            rewrite:
+              uri: "/mcp"
+      - name: events-mcp
+        matches:
+          - uri:
+              - exact: /mcp/events
+              - prefix: /mcp/events/
+            rewrite:
+              uri: "/v1/mcp"
+      - name: throughline-mcp
+        matches:
+          - uri:
+              - exact: /mcp/throughline
+              - prefix: /mcp/throughline/
+            rewrite:
+              uri: "/v1/mcp"
+        route:
+          subdomain: throughline-api
+      - name: throughline-api
+        matches:
+          - uri:
+              - exact: /throughline-api
+              - prefix: /throughline-api/
+              - exact: /api/forward/throughline-api
+              - prefix: /api/forward/throughline-api/
+              - exact: /v1/throughline-api
+              - prefix: /v1/throughline-api/
+              - exact: /api/forward/v1/throughline-api
+              - prefix: /api/forward/v1/throughline-api/
+            rewrite:
+              uri: /
+      - name: pull-request-api
+        matches:
+          - uri:
+              - exact: /pull-request-api
+              - prefix: /pull-request-api/
+              - exact: /api/forward/pull-request-api
+              - prefix: /api/forward/pull-request-api/
+              - exact: /v1/pull-request-api
+              - prefix: /v1/pull-request-api/
+              - exact: /api/forward/v1/pull-request-api
+              - prefix: /api/forward/v1/pull-request-api/
+            rewrite:
+              uri: /
+      - name: spaces-api
+        matches:
+          - uri:
+              - exact: /spaces
+              - prefix: /spaces/
+              - exact: /api/forward/spaces
+              - prefix: /api/forward/spaces/
+              - exact: /v1/spaces
+              - prefix: /v1/spaces/
+              - exact: /api/forward/v1/spaces
+              - prefix: /api/forward/v1/spaces/
+            rewrite:
+              uri: /
+      - name: marketscan
+        matches:
+          - uri:
+              - exact: /marketscan
+              - prefix: /marketscan/
+              - exact: /api/forward/marketscan
+              - prefix: /api/forward/marketscan/
+              - exact: /v1/marketscan
+              - prefix: /v1/marketscan/
+              - exact: /api/forward/v1/marketscan
+              - prefix: /api/forward/v1/marketscan/
+            rewrite:
+              uri: /
+      - name: translations-api
+        matches:
+          - uri:
+              - exact: /translations-api
+              - prefix: /translations-api/
+              - exact: /api/forward/translations-api
+              - prefix: /api/forward/translations-api/
+              - exact: /v1/translations-api
+              - prefix: /v1/translations-api/
+              - exact: /api/forward/v1/translations-api
+              - prefix: /api/forward/v1/translations-api/
+            rewrite:
+              uri: /
+      - name: entitlements-mcp
+        matches:
+          - uri:
+              - exact: /mcp/entitlements
+              - prefix: /mcp/entitlements/
+            rewrite:
+              uri: "/v1/mcp"
+      - name: accessibility-dashboard-api
+        matches:
+          - uri:
+              - exact: /accessibility-dashboard-api
+              - prefix: /accessibility-dashboard-api/
+              - exact: /api/forward/accessibility-dashboard-api
+              - prefix: /api/forward/accessibility-dashboard-api/
+              - exact: /v1/accessibility-dashboard-api
+              - prefix: /v1/accessibility-dashboard-api/
+              - exact: /api/forward/v1/accessibility-dashboard-api
+              - prefix: /api/forward/v1/accessibility-dashboard-api/
+            rewrite:
+              uri: /
+    route_overrides:
+      support-contracts-api:
+        - remote_user: mullinsc
+          enabled: false
+          host:
+            dns_name: HWVJGRH3FP.wwt.com
+          port:
+            number: 8045
+            protocol: HTTP
+      corporate-website-api:
+        - remote_user: shannodr
+          enabled: false
+          host:
+            dns_name: T39FY694Y3.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: grahaaar
+          enabled: false
+          host:
+            dns_name: CFMYWDNPY3.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: khucq
+          enabled: false
+          host:
+            dns_name: D606RXCDJ7.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: daigrea
+          enabled: true
+          host:
+            dns_name: VHJXR6RL2R.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: bierbraj
+          enabled: false
+          host:
+            dns_name: LWLXWHDXG3.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: conwayt
+          enabled: false
+          host:
+            dns_name: L5QM4D6QL5.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: harkinsr
+          enabled: false
+          host:
+            dns_name: JQHF9MKH5M.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: smittrev
+          enabled: false
+          host:
+            dns_name: HQ7VC49RTX.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: mark.edwards@panerabread.com
+          enabled: false
+          host:
+            dns_name: HQ7VC49RTX.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: morrisab
+          enabled: false
+          host:
+            dns_name: LJ2G77GHQY.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: underwoc
+          enabled: false
+          host:
+            dns_name: L44MG4N4P7.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: johnsogu
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: gj12345@itcore.wwtatc.com
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: luke.voit@corpsite.wwtatc.com
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: mullinsc
+          enabled: false
+          host:
+            dns_name: HWVJGRH3FP.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: andrewwc
+          enabled: false
+          host:
+            dns_name: LQP24DWYQM.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: sasaym
+          enabled: false
+          host:
+            dns_name: x47knw4pqh.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: ranciglm
+          enabled: false
+          host:
+            dns_name: LTDXKL74M9.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: wileyg
+          enabled: false
+          host:
+            dns_name: CDQQFVJH0K.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+        - remote_user: chopind
+          enabled: false
+          host:
+            dns_name: MCP2NLW9Y4.wwt.com
+          port:
+            number: 8839
+            protocol: HTTP
+      guest-registration-api:
+        - remote_user: chopind
+          enabled: false
+          host:
+            dns_name: MCP2NLW9Y4.wwt.com
+          port:
+            number: 8946
+            protocol: HTTP
+        - remote_user: couturid
+          enabled: false
+          host:
+            dns_name: K1209JY9Q7.wwt.com
+          port:
+            number: 8946
+            protocol: HTTP
+      event-printing-api:
+        - remote_user: svc_corporate-events-api
+          enabled: false
+          host:
+            dns_name: K1209JY9Q7.wwt.com
+          port:
+            number: 8103
+            protocol: HTTP
+        - remote_user: couturid
+          enabled: false
+          host:
+            dns_name: K1209JY9Q7.wwt.com
+          port:
+            number: 8103
+            protocol: HTTP
+        - remote_user: chopind
+          enabled: false
+          host:
+            dns_name: MCP2NLW9Y4.wwt.com
+          port:
+            number: 8103
+            protocol: HTTP
+        - remote_user: svc_event_check_in
+          enabled: false
+          host:
+            dns_name: MCP2NLW9Y4.wwt.com
+          port:
+            number: 8103
+            protocol: HTTP
+      corporate-events-api:
+        - remote_user: svc_guest-registration-api
+          enabled: false
+          host:
+            dns_name: L44MG4N4P7.wwt.com
+          port:
+            number: 8172
+            protocol: HTTP
+        - remote_user: morrisab
+          enabled: false
+          host:
+            dns_name: LJ2G77GHQY.wwt.com
+          port:
+            number: 8172
+            protocol: HTTP
+        - remote_user: wileyg
+          enabled: false
+          host:
+            dns_name: CDQQFVJH0K.wwt.com
+          port:
+            number: 8172
+            protocol: HTTP
+        - remote_user: harkinsr
+          enabled: false
+          host:
+            dns_name: JQHF9MKH5M.wwt.com
+          port:
+            number: 8172
+            protocol: HTTP
+        - remote_user: andrewwc
+          enabled: false
+          host:
+            dns_name: LQP24DWYQM.wwt.com
+          port:
+            number: 8172
+            protocol: HTTP
+        - remote_user: sasaym
+          enabled: false
+          host:
+            dns_name: X47KNW4PQH.wwt.com
+          port:
+            number: 8172
+            protocol: HTTP
+      corporate-events-proxy-api:
+        - remote_user: harkinsr
+          enabled: false
+          host:
+            dns_name: JQHF9MKH5M.wwt.com
+          port:
+            number: 8483
+            protocol: HTTP
+        - remote_user: andrewwc
+          enabled: false
+          host:
+            dns_name: LQP24DWYQM.wwt.com
+          port:
+            number: 8483
+            protocol: HTTP
+        - remote_user: sasaym
+          enabled: false
+          host:
+            dns_name: X47KNW4PQH.wwt.com
+          port:
+            number: 8483
+            protocol: HTTP
+        - remote_user: chopind
+          enabled: false
+          host:
+            dns_name: MCP2NLW9Y4.wwt.com
+          port:
+            number: 8483
+            protocol: HTTP
+      event-planner-api:
+        - remote_user: harkinsr
+          enabled: false
+          host:
+            dns_name: JQHF9MKH5M.wwt.com
+          port:
+            number: 8553
+            protocol: HTTP
+        - remote_user: sasaym
+          enabled: false
+          host:
+            dns_name: X47KNW4PQH.wwt.com
+          port:
+            number: 8553
+            protocol: HTTP
+        - remote_user: svc_event-planner-jobs-api
+          enabled: false
+          host:
+            dns_name: X47KNW4PQH.wwt.com
+          port:
+            number: 8553
+            protocol: HTTP
+        - remote_user: andrewwc
+          enabled: false
+          host:
+            dns_name: LQP24DWYQM.wwt.com
+          port:
+            number: 8553
+            protocol: HTTP
+        - remote_user: wileyg
+          enabled: true
+          host:
+            dns_name: CDQQFVJH0K.wwt.com
+          port:
+            number: 8553
+            protocol: HTTP
+      event-planner-jobs-api:
+        - remote_user: andrewwc
+          enabled: false
+          host:
+            dns_name: LQP24DWYQM.wwt.com
+          port:
+            number: 8015
+            protocol: HTTP
+        - remote_user: svc_webhooks
+          enabled: false
+          host:
+            dns_name: CDQQFVJH0K.wwt.com
+          port:
+            number: 8015
+            protocol: HTTP
+        - remote_user: harkinsr
+          enabled: false
+          host:
+            dns_name: JQHF9MKH5M.wwt.com
+          port:
+            number: 8015
+            protocol: HTTP
+      learning-management-api:
+        - remote_user: marlerc
+          enabled: false
+          host:
+            dns_name: H9QFLWMV4R.wwt.com
+          port:
+            number: 8313
+            protocol: HTTP
+        - remote_user: dholakis
+          enabled: false
+          host:
+            dns_name: K0FHGQ46NW.wwt.com
+          port:
+            number: 8313
+            protocol: HTTP
+        - remote_user: habimanb
+          enabled: false
+          host:
+            dns_name: K0DQ6RF4CN.wwt.com
+          port:
+            number: 8313
+            protocol: HTTP
+        - remote_user: johnsogu
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8313
+            protocol: HTTP
+        - remote_user: ranciglm
+          enabled: false
+          host:
+            dns_name: LTDXKL74M9.wwt.com
+          port:
+            number: 8313
+            protocol: HTTP
+      entitlements-api:
+        - remote_user: marlerc
+          enabled: false
+          host:
+            dns_name: H9QFLWMV4R.wwt.com
+          port:
+            number: 8708
+            protocol: HTTP
+        - remote_user: habimanb
+          enabled: false
+          host:
+            dns_name: K0DQ6RF4CN.wwt.com
+          port:
+            number: 8708
+            protocol: HTTP
+        - remote_user: ranciglm
+          enabled: false
+          host:
+            dns_name: LTDXKL74M9.wwt.com
+          port:
+            number: 8708
+            protocol: HTTP
+        - remote_user: johnsogu
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8708
+            protocol: HTTP
+        - remote_user: dholakis
+          enabled: true
+          host:
+            dns_name: K0FHGQ46NW.wwt.com
+          port:
+            number: 8708
+            protocol: HTTP
+        - remote_user: smittrev
+          enabled: false
+          host:
+            dns_name: HQ7VC49RTX.wwt.com
+          port:
+            number: 8708
+            protocol: HTTP
+      atc-portal-api:
+        - remote_user: habimanb
+          enabled: false
+          host:
+            dns_name: K0DQ6RF4CN.wwt.com
+          port:
+            number: 8484
+            protocol: HTTP
+        - remote_user: smittrev
+          enabled: false
+          host:
+            dns_name: HQ7VC49RTX.wwt.com
+          port:
+            number: 8484
+            protocol: HTTP
+        - remote_user: wileyg
+          enabled: false
+          host:
+            dns_name: CDQQFVJH0K.wwt.com
+          port:
+            number: 8484
+            protocol: HTTP
+      cyber-range-api:
+        - remote_user: johnsogu
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8854
+            protocol: HTTP
+      corpsite-indexer-api:
+        - remote_user: habimanb
+          enabled: false
+          host:
+            dns_name: K0DQ6RF4CN.wwt.com
+          port:
+            number: 8644
+            protocol: HTTP
+        - remote_user: johnsogu
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8644
+            protocol: HTTP
+        - remote_user: daigrea
+          enabled: true
+          host:
+            dns_name: VHJXR6RL2R.wwt.com
+          port:
+            number: 8644
+            protocol: HTTP
+      atc-api:
+        - remote_user: shannodr
+          enabled: false
+          host:
+            dns_name: t39fy694y3.wwt.com
+          port:
+            number: 8072
+            protocol: HTTP
+        - remote_user: habimanb
+          enabled: false
+          host:
+            dns_name: K0DQ6RF4CN.wwt.com
+          port:
+            number: 8072
+            protocol: HTTP
+        - remote_user: johnsogu
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8072
+            protocol: HTTP
+        - remote_user: wileyg
+          enabled: false
+          host:
+            dns_name: CDQQFVJH0K.wwt.com
+          port:
+            number: 8072
+            protocol: HTTP
+        - remote_user: harkinsr
+          enabled: false
+          host:
+            dns_name: JQHF9MKH5M.wwt.com
+          port:
+            number: 8072
+            protocol: HTTP
+        - remote_user: marlerc
+          enabled: false
+          host:
+            dns_name: H9QFLWMV4R.wwt.com
+          port:
+            number: 8072
+            protocol: HTTP
+        - remote_user: daigrea
+          enabled: true
+          host:
+            dns_name: VHJXR6RL2R.wwt.com
+          port:
+            number: 8072
+            protocol: HTTP
+      video-conferencing-api:
+        - remote_user: harkinsr
+          enabled: false
+          host:
+            dns_name: JQHF9MKH5M.wwt.com
+          port:
+            number: 8748
+            protocol: HTTP
+        - remote_user: wileyg
+          enabled: false
+          host:
+            dns_name: CDQQFVJH0K.wwt.com
+          port:
+            number: 8748
+            protocol: HTTP
+        - remote_user: svc_event-planner-jobs-api
+          enabled: false
+          host:
+            dns_name: CDQQFVJH0K.wwt.com
+          port:
+            number: 8748
+            protocol: HTTP
+      survey-api:
+        - remote_user: andrewwc
+          enabled: false
+          host:
+            dns_name: LQP24DWYQM.wwt.com
+          port:
+            number: 8310
+            protocol: HTTP
+      tags-api:
+        - remote_user: johnsogu
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8641
+            protocol: HTTP
+      lab-projects-api:
+        - remote_user: habimanb
+          enabled: false
+          host:
+            dns_name: K0DQ6RF4CN.wwt.com
+          port:
+            number: 8086
+            protocol: HTTP
+      analyze-api:
+        - remote_user: ranciglm
+          enabled: false
+          host:
+            dns_name: LTDXKL74M9.wwt.com
+          port:
+            number: 8728
+            protocol: HTTP
+        - remote_user: johnsogu
+          enabled: false
+          host:
+            dns_name: C3QQWQ9XH7.wwt.com
+          port:
+            number: 8728
+            protocol: HTTP
+
+      pull-request-api:
+        - remote_user: marlerc
+          enabled: false
+          host:
+            dns_name: 24.206.79.162
+          port:
+            number: 8332
+            protocol: HTTP
